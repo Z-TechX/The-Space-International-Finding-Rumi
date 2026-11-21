@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Finding Rumi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--g:#0d3b24;--g2:#0d5c3a;--gold:#d9a441;--cream:#fbf6ea;--line:#e6d9b8}
+body{font:15px/1.5 'Hind Siliguri',sans-serif;background:var(--cream);color:#1c2b22}
+header{background:var(--g);color:#fff3d0;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+h1{font:700 1.6rem Amiri,serif;color:var(--gold)}
+input,select,button{font:inherit;font-size:15px;padding:.5rem .7rem;border:1.5px solid #d6cdb3;border-radius:10px;background:#fff}
+button{background:var(--gold);border-color:var(--gold);color:var(--g);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#login{max-width:340px;margin:20vh auto;padding:1.5rem;background:#fff;border:1px solid var(--line);border-radius:16px;display:grid;gap:.8rem;text-align:center}
+#app{display:none;padding:1rem}
+.stats{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.4rem .9rem}
+.stat b{font:700 1.4rem Amiri,serif;color:var(--g2);margin-right:.3rem}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+.bar input{flex:1;min-width:220px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid #f0e8d0;white-space:nowrap}
+th{background:#f4ead0;position:sticky;top:0}
+td select{padding:.25rem .4rem}
+.s-Paid{background:#dff3e5}.s-Pending{background:#fff1cf}.s-Rejected{background:#fbdcda}
+.qrbtn{display:inline-block;background:var(--gold);color:var(--g);font-weight:600;padding:.15rem .9rem;border-radius:999px;text-decoration:none}
+.addrow{background:#fff8e1}.stat.over b{color:#a3201a}
+.act button{padding:.3rem .55rem;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+button.del{background:#fbdcda;border-color:#e8b3af;color:#8a1c16}
+button.del svg{width:16px;height:16px;display:block}
+.addrow input{width:100%;min-width:110px}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:.6rem 1.2rem;border-radius:999px;display:none}
+</style>
+</head>
+<body>
+<form id="login">
+  <h1 style="color:#0d3b24">Admin</h1>
+  <input id="key" type="password" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
+  <button>Open</button>
+  <p id="lerr" style="color:#a3201a" role="alert"></p>
+</form>
+
+<div id="app">
+  <header><h1>Finding Rumi · Registrations</h1><button id="out">Lock</button></header>
+  <div style="height:1rem"></div>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, phone, ID, TrxID…" aria-label="Search">
+    <select id="fs" aria-label="Filter by status"></select>
+    <select id="ft" aria-label="Filter by guest type"></select>
+    <button id="add" type="button">+ Add guest</button>
+    <button id="reload">Refresh</button>
+    <span id="live" style="align-self:center;color:#6b7a70;font-size:13px"></span>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>SL</th><th>Name</th><th>Phone</th><th>Email</th><th>ID</th><th>Guest type</th><th>Pay number</th><th>TrxID</th><th>Status</th><th>QR</th><th>Actions</th></tr></thead>
+    <tbody id="newrow"></tbody>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwukptcpbAEOj1tjfOoI_xN8zWZrWz5TJ4mQ-mry5F9vd0IZUY8CUm37LtcF5-Si7wCZg/exec';   // same Apps Script /exec URL
+const SEATS = 40;                            // display only: nothing is blocked
+const EARLY_END = new Date('2026-12-01T00:00:00+06:00');
+const $ = s => document.querySelector(s);
+let KEY = sessionStorage.getItem('rk') || '', D = [], TYPES = [], STAT = [], BUSY = false;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"' }[c]));
+const call = async b => (await fetch(API, { method: 'POST', body: JSON.stringify({ key: KEY, ...b }) })).json();
+const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t.h); t.h = setTimeout(() => t.style.display = 'none', 2200); };
+const opts = (a, cur) => a.map(x => `<option${x === cur ? ' selected' : ''}>${esc(x)}</option>`).join('');
+
+const TRASH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`;
+
+async function load() {
+  const d = await call({ action: 'list' });
+  if (!d.ok) throw new Error(d.error);
+  D = d.rows; TYPES = d.types; STAT = d.statuses;
+  const fv = $('#fs').value, tv = $('#ft').value;
+  $('#fs').innerHTML = '<option value="">All statuses</option>' + opts(STAT);
+  $('#ft').innerHTML = '<option value="">All guest types</option>' + opts(TYPES);
+  $('#fs').value = fv; $('#ft').value = tv;
+  $('#login').style.display = 'none'; $('#app').style.display = 'block';
+  draw();
+}
+
+function draw() {
+  const q = $('#q').value.toLowerCase(), fs = $('#fs').value, ft = $('#ft').value;
+  const list = D.filter(r => (!fs || r.status === fs) && (!ft || r.type === ft) &&
+    (!q || [r.name, r.phone, r.email, r.id, r.trxId, r.payNumber].join(' ').toLowerCase().includes(q)));
+  const n = s => D.filter(r => r.status === s).length, taken = D.filter(r => r.status !== 'Rejected').length;
+  $('#stats').innerHTML = `<div class="stat"><b>${taken}/${SEATS}</b>seats taken</div><div class="stat${taken > SEATS ? ' over' : ''}"><b>${SEATS - taken}</b>seats remaining</div>` +
+    STAT.map(s => `<div class="stat"><b>${n(s)}</b>${esc(s)}</div>`).join('');
+  const qr = r => /^https:\/\/api\.qrserver\.com\//.test(r.qr) ? `<a class="qrbtn" href="${esc(r.qr)}" target="_blank" rel="noopener">QR</a>` : '';
+  $('#rows').innerHTML = list.map(r => `<tr><td>${esc(r.sl)}</td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td><b>${esc(r.id)}</b></td>
+    <td><select data-id="${esc(r.id)}" data-f="type">${opts(TYPES, r.type)}</select></td><td>${esc(r.payNumber)}</td><td>${esc(r.trxId)}</td>
+    <td class="s-${esc(r.status)}"><select data-id="${esc(r.id)}" data-f="status">${opts(STAT, r.status)}</select></td><td>${qr(r)}</td><td class="act"><button class="del" data-act="del" data-id="${esc(r.id)}" title="Delete ${esc(r.name)}" aria-label="Delete ${esc(r.name)}">${TRASH_ICON}</button></td></tr>`).join('') ||
+    '<tr><td colspan="11">No registrations match.</td></tr>';
+}
+
+function openForm() {
+  $('#newrow').innerHTML = `<tr class="addrow"><td>new</td>
+    <td><input id="a-name" placeholder="Name" aria-label="Name"></td><td><input id="a-phone" placeholder="Phone" aria-label="Phone"></td>
+    <td><input id="a-email" placeholder="Email" aria-label="Email"></td><td>auto</td>
+    <td><select id="a-type" aria-label="Guest type">${opts(TYPES, new Date() < EARLY_END ? 'Early Bird' : 'General')}</select></td>
+    <td><input id="a-pay" placeholder="Pay number" aria-label="Pay number"></td><td><input id="a-trx" placeholder="TrxID" aria-label="TrxID"></td>
+    <td><select id="a-status" aria-label="Payment status">${opts(STAT, 'Pending')}</select></td><td></td>
+    <td><button id="a-save">Save</button> <button id="a-cancel" type="button">Cancel</button></td></tr>`;
+  const sync = () => {
+    const inv = $('#a-type').value === 'Invited';
+    if (inv) $('#a-status').value = 'Paid';
+    $('#a-pay').disabled = $('#a-trx').disabled = inv;
+  };
+  $('#a-type').onchange = sync;
+  if ($('#a-type').value === 'Invited') sync();
+  $('#a-cancel').onclick = () => { $('#newrow').innerHTML = ''; };
+  $('#a-save').onclick = async () => {
+    const f = id => $('#a-' + id).value.trim(), b = $('#a-save');
+    if (!f('name')) return toast('Name is required');
+    b.disabled = true; BUSY = true;
+    try {
+      const d = await call({ action: 'add', name: f('name'), phone: f('phone'), email: f('email'), type: f('type'), payNumber: f('pay'), trxId: f('trx'), status: f('status') });
+      if (!d.ok) throw new Error(d.error);
+      $('#newrow').innerHTML = ''; BUSY = false; await load(); toast('Added ' + d.ids[0]);
+    } catch (x) { toast('Could not save: ' + x.message); b.disabled = false; BUSY = false; }
+  };
+  $('#a-name').focus();
+}
+$('#add').onclick = () => openForm();
+$('#rows').onclick = async e => {
+  const b = e.target.closest('button[data-act="del"]');
+  if (!b) return;
+  const r = D.find(x => x.id === b.dataset.id);
+  if (!r) return;
+  if (!confirm(`Delete ${r.name} (${r.id}) from the sheet? This cannot be undone.`)) return;
+  BUSY = true;
+  try {
+    const d = await call({ action: 'delete', id: r.id });
+    if (!d.ok) throw new Error(d.error);
+    BUSY = false; await load(); toast('Deleted ' + r.id);
+  } catch (x) { toast('Could not delete: ' + x.message); }
+  BUSY = false;
+};
+
+$('#rows').onchange = async e => {
+  const el = e.target, id = el.dataset.id, f = el.dataset.f, row = D.find(r => r.id === id);
+  if (!row) return;
+  const old = row[f]; el.disabled = true; BUSY = true;
+  try {
+    const d = await call({ action: 'update', id, [f]: el.value });
+    if (!d.ok) throw new Error(d.error);
+    row[f] = el.value; if (d.status) row.status = d.status; if (d.qr !== undefined) row.qr = d.qr; toast('Saved ' + id);
+  } catch (x) { row[f] = old; toast('Could not save: ' + x.message); }
+  BUSY = false; draw();
+};
+['q', 'fs', 'ft'].forEach(i => $('#' + i).addEventListener('input', draw));
+$('#reload').onclick = () => load().then(() => toast('Refreshed')).catch(x => toast(x.message));
+$('#out').onclick = () => { sessionStorage.removeItem('rk'); location.reload(); };
+$('#login').onsubmit = async e => {
+  e.preventDefault(); KEY = $('#key').value; $('#lerr').textContent = '';
+  try { await load(); sessionStorage.setItem('rk', KEY); } catch (x) { $('#lerr').textContent = x.message === 'Failed to fetch' ? 'Cannot reach the server.' : x.message; }
+};
+if (KEY) load().catch(() => sessionStorage.removeItem('rk'));
+
+/* Live view: re-read the sheet every 8 s (skips while a dropdown is open or a save is running) */
+const live = () => {
+  const a = document.activeElement;
+  if (BUSY || document.hidden || $('#app').style.display !== 'block' || (a && a.tagName === 'SELECT' && $('#rows').contains(a))) return;
+  load().then(() => { $('#live').textContent = 'Live · ' + new Date().toLocaleTimeString(); }).catch(() => {});
+};
+setInterval(live, 8000);
+document.addEventListener('visibilitychange', live);
+</script>
+</body>
+</html>
