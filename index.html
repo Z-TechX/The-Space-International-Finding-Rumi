@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3b24">
+<title>Finding Rumi – A Musical Commentary | 17 December 2026</title>
+<meta name="description" content="A musical commentary on the eve of Shabe Aroos by NAFS Qawwal Brothers. KOA, Banani, Dhaka. 40 seats only.">
+<meta property="og:image" content="poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--g:#0d3b24;--g2:#0d5c3a;--c:#b4501a;--gold:#d9a441;--cream:#fbf6ea;--ink:#1c2b22;--line:#e6d9b8;
+--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23d9a441' stroke-opacity='.16'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E")}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 'Hind Siliguri',sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3,.serif{font-family:Amiri,serif;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-block;background:var(--gold);color:var(--g);font:600 1.1rem 'Hind Siliguri',sans-serif;padding:.8rem 2.2rem;border:0;border-radius:999px;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #9c7220;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #9c7220}
+.btn:disabled{opacity:.6;cursor:wait}
+/* hero */
+.hero{background:var(--g) var(--star);color:#f6e7bd;text-align:center;padding:1.5rem 1rem 3rem;overflow:hidden}
+.bism{font:400 1.7rem Amiri,serif;color:var(--gold);margin-bottom:1.2rem}
+.arch{position:relative;max-width:780px;margin:0 auto;padding:4.5rem 1.5rem 2.5rem;border:2px solid var(--gold);border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 50% 0,#14633d,transparent 70%)}
+.arch::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,164,65,.5);border-radius:999px 999px 0 0;pointer-events:none}
+.pre{font-style:italic;font-family:Amiri,serif;opacity:.85}
+h1{font-size:clamp(3.2rem,12vw,6.6rem);line-height:1.02;letter-spacing:.01em;color:#fff3d0;margin:.2rem 0 .8rem}
+.tag{font:400 1.7rem/1.35 Amiri,serif}
+.tag em{color:#f3b27a}
+.who{margin:1.6rem 0 1.8rem;font:700 1.9rem Amiri,serif;color:#fff}
+.who small{display:block;font:400 .95rem 'Hind Siliguri';color:var(--gold);letter-spacing:.08em}
+.left{margin-top:1rem;font-size:.95rem;color:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 2.5rem;margin:2rem auto 0;padding:0;list-style:none;max-width:900px}
+.facts li{font-size:1.05rem}
+.facts b{display:block;color:var(--gold);font-family:Amiri,serif;font-size:1.25rem}
+/* sections */
+.wrap{max-width:980px;margin:auto;padding:4rem 1.25rem}
+h2{font-size:2.4rem;color:var(--g);line-height:1.2;margin-bottom:.6rem}
+.about{display:grid;gap:2rem;align-items:center}
+@media(min-width:820px){.about{grid-template-columns:1.1fr 1fr}}
+.about img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(13,59,36,.15)}
+.about p+p{margin-top:.8rem}
+.quote{font:italic 1.5rem Amiri,serif;color:var(--c);margin-top:1rem}
+.tix{background:#f4ead0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:1.6rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.5rem;text-align:center}
+.card.prem{background:var(--g2);color:#fff3d0;border-color:var(--gold)}
+.card h3{font-size:1.7rem}
+.card .bn{opacity:.75;font-size:.95rem}
+.card .p{font:700 2.4rem Amiri,serif;color:var(--c);margin-top:.5rem}
+.prem .p{color:var(--gold)}
+.card s{display:block;opacity:.6;font-size:.95rem;min-height:1.6em}
+.note{margin-top:1.2rem;text-align:center;font-size:.95rem}
+/* form */
+.formcard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--g2);border-radius:22px;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:0 14px 34px rgba(13,59,36,.1);margin-top:1.4rem}
+.f{margin-bottom:1.1rem}
+label{display:block;font-weight:600;color:var(--g);margin-bottom:.3rem}
+label small{font-weight:400;color:#6b7a70}
+input,select{width:100%;font:inherit;font-size:16px;padding:.7rem .9rem;border:1.5px solid #d6cdb3;border-radius:12px;background:#fffdf7;color:var(--ink)}
+input:focus,select:focus{border-color:var(--g2);outline:2px solid rgba(13,92,58,.25)}
+.two{display:grid;gap:1rem}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.qty{display:flex;gap:.5rem}
+.qty button{flex:0 0 3rem;border:1.5px solid var(--g2);background:#fff;color:var(--g2);font-size:1.5rem;border-radius:12px;cursor:pointer}
+.qty input{text-align:center}
+.pay{background:#fdf3dc;border:1px dashed var(--gold);border-radius:14px;padding:1rem 1.2rem;margin:.4rem 0 1.2rem;font-size:.98rem}
+.pay b{color:var(--c)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;background:var(--g);color:#fff3d0;border-radius:14px;padding:1rem 1.3rem;margin-bottom:1.2rem}
+.total span:last-child{font:700 2rem Amiri,serif;color:var(--gold)}
+.total small{display:block;color:#cfe3d5;font-size:.85rem}
+.err{color:#a3201a;background:#fdeceb;border-radius:10px;padding:.7rem 1rem;margin-bottom:1rem}
+.submit{width:100%}
+.ok{text-align:center}
+.ticket{margin:1.2rem auto;max-width:360px;background:var(--g);color:#fff3d0;border:2px solid var(--gold);border-radius:18px;padding:1.4rem}
+.ticket div{font:700 1.8rem Amiri,serif;color:var(--gold);letter-spacing:.06em}
+footer{background:var(--g);color:#cfe3d5;text-align:center;padding:2rem 1rem;font-size:.95rem}
+footer b{color:var(--gold)}
+/* language toggle */
+.lang{position:fixed;top:12px;right:12px;z-index:9;background:var(--gold);color:var(--g);border:0;border-radius:999px;padding:.35rem 1.1rem;font:600 .95rem 'Hind Siliguri',sans-serif;cursor:pointer;box-shadow:0 3px 0 #9c7220}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3,html[lang=bn] .tag,html[lang=bn] .who,html[lang=bn] .pre,html[lang=bn] .quote,html[lang=bn] .facts b,html[lang=bn] .card .p,html[lang=bn] .cd b,html[lang=bn] .seatbadge b{font-family:'Tiro Bangla',serif;font-weight:400}
+html[lang=bn] h1{font-size:clamp(2.8rem,10vw,5.4rem);line-height:1.15}
+html[lang=bn] body{line-height:1.85}
+/* seats badge, countdown */
+.seatbadge{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.2rem;padding:.45rem 1.3rem;background:var(--c);color:#fff3d0;border:2px solid var(--gold);border-radius:999px;font-weight:600;font-size:1.05rem}
+.seatbadge::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite}
+.seatbadge b{font:700 1.35rem Amiri,serif;color:#fff}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.4)}}
+.count{margin:1rem 0 1.2rem;text-align:center}
+.count p{font:700 1.2rem Amiri,serif;color:var(--c)}
+.cd{display:flex;justify-content:center;gap:.6rem;margin-top:.5rem}
+.cd div{background:var(--g);border:1px solid var(--gold);border-radius:14px;min-width:4.4rem;padding:.5rem .4rem;text-align:center}
+.cd b{display:block;font:700 2rem/1.1 Amiri,serif;color:var(--gold)}
+.cd span{font-size:.8rem;color:#cfe3d5}
+.card.off{opacity:.55}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.seatbadge::before{animation:none}}
+</style>
+</head>
+<body>
+<button class="lang" id="lang" type="button">বাংলা</button>
+
+<header class="hero">
+  <p class="bism" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+  <div class="arch">
+    <p class="pre" data-t="pre">The Space International presents</p>
+    <h1 data-t="h1">Finding Rumi</h1>
+    <p class="tag" data-t="tag">A Musical Commentary<br><em>On the Eve of Shabe Aroos</em></p>
+    <p class="who" data-t="who"><small>Musical commentary by</small>NAFS Qawwal Brothers</p>
+    <p class="seatbadge"></p><br>
+    <a class="btn" href="#register" data-t="reg">Register now</a>
+  </div>
+  <ul class="facts">
+    <li data-t="f1"><b>Thursday, 17 December 2026</b>5:30 PM – 8:00 PM</li>
+    <li data-t="f2"><b>KOA, Banani</b>M &amp; S House by InnStar, Road 11, Block H, Lift 7</li>
+  </ul>
+</header>
+
+<main>
+  <div style="align-items: center; text-align: center;">
+    <img src="poster.png" alt="Finding Rumi event poster" style="width: 90%;">
+  </div>
+  <section class="wrap about">
+    <div>
+      <h2 data-t="ah">Discovering Rumi in You</h2>
+      <p data-t="p1">An evening of qawwal and commentary on the words of Maulana Jalaluddin Rumi, held on the eve of Shabe Aroos, the night his followers remember as his union with the Beloved.</p>
+      <p data-t="p2">The NAFS Qawwal Brothers sing, pause, and explain, so each verse is understood as well as felt. The room is kept intimate, close to the music.</p>
+      <p class="quote" data-t="q">Right of admission reserved.</p>
+    </div>
+    
+  </section>
+
+  <section class="tix" id="tickets">
+    <div class="wrap">
+      <h2 data-t="th">Tickets</h2>
+      <div class="count" id="count"><p id="cdLabel"></p><div class="cd" id="cd"></div></div>
+      <div class="grid" id="cards"></div>
+      <p class="note" data-t="note">Pay by bKash, Nagad or Rocket (personal) to <b>01819132344</b>. Enquiries on the same number.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="register">
+    <h2 data-t="rh">Register</h2>
+    <p data-t="ri">Fill in the form after you have sent your payment.</p>
+    <p class="seatbadge"></p>
+    <div class="formcard" id="box">
+      <form id="form" novalidate>
+        <div class="f"><label for="name">নাম (Name)</label><input id="name" autocomplete="name" required></div>
+        <div class="two">
+          <div class="f"><label for="phone">ফোন নম্বর (Phone)</label><input id="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel" required></div>
+          <div class="f"><label for="email">ইমেইল (Email) <small>optional</small></label><input id="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="f"><label for="qty">কতজন (How many people)</label>
+            <div class="qty"><button type="button" id="minus" aria-label="Fewer people">−</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric"><button type="button" id="plus" aria-label="More people">+</button></div></div>
+        <div class="total"><span id="calc"></span><span id="amt"></span></div>
+        <div class="pay">১. <b>01819132344</b> নম্বরে (bKash / Nagad / Rocket – Personal) মোট <b id="payamt"></b> Send Money করুন।<br>২. যে নম্বর থেকে টাকা পাঠিয়েছেন এবং TrxID নিচে লিখুন।</div>
+        <div class="two">
+          <div class="f"><label for="pay">বিকাশ / নগদ নম্বর (Payment number)</label><input id="pay" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required></div>
+          <div class="f"><label for="trx">ট্রানজেকশন আইডি (TrxID)</label><input id="trx" autocapitalize="characters" required></div>
+        </div>
+        <div class="err" id="err" role="alert" hidden></div>
+        <button class="btn submit" id="go">Confirm registration</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><p data-t="ft">©courtesy of <b><a href="afraim.github.io" target="_blank">Afraim Zahangir</a></b> · Right of admission reserved</p></footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const API = 'https://script.google.com/macros/s/AKfycbwukptcpbAEOj1tjfOoI_xN8zWZrWz5TJ4mQ-mry5F9vd0IZUY8CUm37LtcF5-Si7wCZg/exec';                       // Apps Script /exec URL
+const SEATS = 40;                                               // shown on the page only – nothing is blocked
+const REGULAR = 2000;                                           // General / registration fee (BDT)
+const EARLY_OFF = 0.15;                                         // Early Bird discount
+const EARLY_END = new Date('2026-12-01T00:00:00+06:00');        // Early Bird until 30 Nov 2026 (Dhaka)
+/* ====================== */
+const $ = s => document.querySelector(s);
+const early = () => new Date() < EARLY_END;
+const price = () => Math.round(REGULAR * (early() ? 1 - EARLY_OFF : 1));
+const fmt = n => 'BDT ' + n.toLocaleString('en-US');
+
+let LANG = 'en';
+const nb = n => LANG === 'bn' ? n.toLocaleString('bn-BD') : String(n);
+const fmtL = n => LANG === 'bn' ? '৳ ' + n.toLocaleString('bn-BD') : fmt(n);
+function cards() {
+  const bn = LANG === 'bn', e = early(), eb = Math.round(REGULAR * (1 - EARLY_OFF));
+  $('#cards').innerHTML =
+    `<div class="card prem${e ? '' : ' off'}"><h3>${bn ? 'আর্লি বার্ড' : 'Early Bird'}</h3><div class="bn">${bn ? '১৫% ছাড়' : '15% off'}</div>
+     <s>${fmtL(REGULAR)}</s><div class="p">${fmtL(eb)}</div><div class="bn">${bn ? '৩০ নভেম্বর ২০২৬ পর্যন্ত' : 'Until 30 November 2026'}</div></div>
+     <div class="card${e ? ' off' : ' prem'}"><h3>${bn ? 'সাধারণ' : 'General'}</h3><div class="bn">${bn ? 'রেজিস্ট্রেশন ফি' : 'Registration fee'}</div>
+     <s></s><div class="p">${fmtL(REGULAR)}</div><div class="bn">${bn ? '১ ডিসেম্বর ২০২৬ থেকে' : 'From 1 December 2026'}</div></div>`;
+  $('#count').hidden = !e;
+  tick(); calc();
+}
+function tick() {
+  const bn = LANG === 'bn', ms = EARLY_END - new Date();
+  if (ms <= 0) { if (!$('#count').hidden) cards(); return; }
+  const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+  const u = bn ? ['দিন', 'ঘণ্টা', 'মিনিট', 'সেকেন্ড'] : ['Days', 'Hours', 'Min', 'Sec'];
+  $('#cdLabel').textContent = bn ? 'আর্লি বার্ড অফার শেষ হতে বাকি' : 'Early Bird ends in';
+  $('#cd').innerHTML = v.map((x, i) => `<div><b>${x.toLocaleString(bn ? 'bn-BD' : 'en-US', { minimumIntegerDigits: 2 })}</b><span>${u[i]}</span></div>`).join('');
+}
+
+
+function calc() {
+  const q = Math.min(10, Math.max(1, parseInt($('#qty').value) || 1)), p = price(), tot = fmt(p * q);
+  $('#calc').innerHTML = `${early() ? 'Early Bird' : 'General'} × ${q}<small>${fmt(p)} × ${q}${early() ? ' · 15% early-bird discount applied' : ''}</small>`;
+  $('#amt').textContent = tot;
+  $('#payamt').textContent = tot;
+  return q;
+}
+$('#qty').addEventListener('input', calc);
+$('#qty').addEventListener('change', () => { $('#qty').value = calc(); });
+$('#minus').onclick = () => { $('#qty').value = Math.max(1, (+$('#qty').value || 1) - 1); calc(); };
+$('#plus').onclick = () => { $('#qty').value = Math.min(10, (+$('#qty').value || 1) + 1); calc(); };
+calc();
+
+const BNT = {
+  pre: 'দ্য স্পেস ইন্টারন্যাশনাল নিবেদিত',
+  h1: 'ফাইন্ডিং রুমি',
+  tag: 'একটি সংগীতময় ভাষ্য<br><em>শবে আরুসের প্রাক্কালে</em>',
+  who: '<small>সংগীত-ভাষ্যে</small>নাফস কাওয়াল ব্রাদার্স',
+  reg: 'এখনই রেজিস্ট্রেশন করুন',
+  f1: '<b>বৃহস্পতিবার, ১৭ ডিসেম্বর ২০২৬</b>বিকেল ৫:৩০ – রাত ৮:০০',
+  f2: '<b>কেওএ, বনানী</b>এম অ্যান্ড এস হাউস (ইনস্টার), রোড ১১, ব্লক এইচ, লিফট ৭',
+  ah: 'নিজের ভেতরে রুমিকে খুঁজে পাওয়া',
+  p1: 'মাওলানা জালালুদ্দিন রুমির বাণী নিয়ে কাওয়ালি ও আলোচনার এক সন্ধ্যা—শবে আরুসের প্রাক্কালে, যে রাতটিকে তাঁর অনুসারীরা প্রিয়তমের সঙ্গে মিলনের রাত হিসেবে স্মরণ করেন।',
+  p2: 'নাফস কাওয়াল ব্রাদার্স গাইবেন, থামবেন, ব্যাখ্যা করবেন—যাতে প্রতিটি পঙ্‌ক্তি শুধু অনুভব নয়, বোঝাও যায়। আয়োজনটি ইচ্ছা করেই ঘরোয়া পরিসরে, সুরের একেবারে কাছে।',
+  q: 'প্রবেশাধিকার কর্তৃপক্ষের সংরক্ষিত।',
+  th: 'টিকেট',
+  note: 'বিকাশ, নগদ বা রকেটে (পার্সোনাল) <b>01819132344</b> নম্বরে পেমেন্ট করুন। যেকোনো জিজ্ঞাসায় একই নম্বরে যোগাযোগ করুন।',
+  rh: 'রেজিস্ট্রেশন',
+  ri: 'পেমেন্ট পাঠানোর পর ফর্মটি পূরণ করুন।',
+  ft: 'পরিবেশনায় <b>দ্য স্পেস ইন্টারন্যাশনাল</b> · প্রবেশাধিকার কর্তৃপক্ষের সংরক্ষিত',
+  title: 'ফাইন্ডিং রুমি – একটি সংগীতময় ভাষ্য | ১৭ ডিসেম্বর ২০২৬'
+};
+const ENT = {};
+document.querySelectorAll('[data-t]').forEach(el => ENT[el.dataset.t] = el.innerHTML);
+ENT.title = document.title;
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  const T = l === 'bn' ? BNT : ENT;
+  document.querySelectorAll('[data-t]').forEach(el => el.innerHTML = T[el.dataset.t]);
+  document.title = T.title;
+  $('#lang').textContent = l === 'bn' ? 'English' : 'বাংলা';
+ const poster = document.querySelector('main img'); if (poster) poster.alt = l === 'bn' ? 'ফাইন্ডিং রুমি ইভেন্টের পোস্টার' : 'Finding Rumi event poster';
+  document.querySelectorAll('.seatbadge').forEach(el => el.innerHTML = l === 'bn' ? `সীমিত আসন · <b>মাত্র ${nb(SEATS)}টি</b>` : `Limited seats · <b>${SEATS} only</b>`);
+  cards();
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+$('#lang').onclick = () => setLang(LANG === 'bn' ? 'en' : 'bn');
+let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+setLang(saved);
+setInterval(tick, 1000);
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const err = $('#err'), q = calc(), v = id => $('#' + id).value.trim();
+  const bad = m => { err.textContent = m; err.hidden = false; };
+  err.hidden = true;
+  if (!v('name')) return bad('নাম লিখুন (enter your name).');
+  if (!/^(\+?88)?01\d{9}$/.test(v('phone').replace(/\s/g, ''))) return bad('সঠিক ফোন নম্বর দিন (e.g. 01XXXXXXXXX).');
+  if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) return bad('ইমেইল ঠিক নয় (check the email).');
+  if (!/^(\+?88)?01\d{9}$/.test(v('pay').replace(/\s/g, ''))) return bad('পেমেন্ট নম্বর দিন (enter the payment number).');
+  if (v('trx').length < 6) return bad('TrxID দিন (enter the TrxID).');
+  const btn = $('#go'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({
+      action: 'register', name: v('name'), phone: v('phone'), email: v('email'),
+      payNumber: v('pay'), trxId: v('trx'), qty: q }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    $('#box').innerHTML = `<div class="ok"><h2>রেজিস্ট্রেশন সম্পন্ন</h2><p>Thank you, ${esc(v('name'))}. Your payment will be verified and confirmed shortly.</p>
+      <div class="ticket">${d.ids.map(i => `<div>${esc(i)}</div>`).join('')}</div>
+      <p>Please save your ticket ID${d.ids.length > 1 ? 's' : ''}. Total: <b>${$('#amt').textContent}</b></p></div>`;
+    $('#box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (x) {
+    bad(x.message && x.message !== 'Failed to fetch' ? x.message : 'Could not reach the server. Check your connection and try again.');
+    btn.disabled = false; btn.textContent = 'Confirm registration';
+  }
+};
+</script>
+</body>
+</html>
